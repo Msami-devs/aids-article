@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="A friendly, easy-to-understand guide for children and families about HIV and AIDS, how it spreads, and how people stay healthy.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HIV & AIDS: a friendly guide for kids and families">
+  <meta property="og:description" content="Simple, caring answers about HIV and AIDS, how it spreads, and how people can stay healthy.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>HIV &amp; AIDS: A Friendly Guide for Kids and Families</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f2;
+      --white: #fffefa;
+      --ink: #192c29;
+      --muted: #687773;
+      --line: #e4e6dd;
+      --green: #315d50;
+      --green-dark: #24483e;
+      --green-pale: #e9f0e8;
+      --coral: #c95850;
+      --coral-pale: #f8e9e4;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --display: "Manrope", "Segoe UI", sans-serif;
+      --width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img, svg { max-width: 100%; }
+    .skip-link {
+      position: absolute; z-index: 20; top: 8px; left: 8px;
+      transform: translateY(-150%); padding: 10px 16px;
+      color: white; background: var(--ink); border-radius: 6px;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header {
+      position: sticky; z-index: 10; top: 0; height: 76px;
+      border-bottom: 1px solid rgba(25, 44, 41, .09);
+      background: rgba(248, 247, 242, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav-wrap {
+      width: min(calc(100% - 48px), var(--width)); height: 100%;
+      margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font: 800 16px var(--display); letter-spacing: -.04em;
+    }
+    .brand-mark {
+      display: grid; place-items: center; width: 34px; height: 34px;
+      border-radius: 50%; background: var(--green); color: white;
+    }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .nav-links { display: flex; align-items: center; gap: 29px; }
+    .nav-links a {
+      text-decoration: none; color: #465650; font-size: 13px; font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--coral); }
+    .nav-links .nav-cta {
+      padding: 10px 17px; border-radius: 5px; color: white; background: var(--green);
+    }
+    .nav-links .nav-cta:hover { color: white; background: var(--green-dark); }
+    .menu-toggle {
+      display: none; border: 0; padding: 8px; color: var(--ink); background: transparent;
+      font: 600 14px var(--sans); cursor: pointer;
+    }
+    .hero {
+      position: relative; overflow: hidden; padding: 95px 24px 88px;
+      background:
+        radial-gradient(ellipse at 81% 35%, rgba(211, 225, 209, .62), transparent 31%),
+        radial-gradient(ellipse at 93% 95%, rgba(248, 233, 228, .67), transparent 29%),
+        var(--paper);
+    }
+    .hero-inner { width: min(100%, var(--width)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--green); font-size: 11px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 1px; background: var(--coral); content: ""; }
+    .hero h1 {
+      max-width: 730px; margin: 20px 0 20px;
+      font: 500 clamp(48px, 7vw, 82px)/1.04 var(--serif); letter-spacing: -.055em;
+    }
+    .hero h1 em { color: var(--green); font-weight: 400; }
+    .hero-copy { max-width: 565px; margin: 0; color: #596963; font-size: 17px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 19px; border: 1px solid transparent; border-radius: 5px;
+      text-decoration: none; font-size: 13px; font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: white; background: var(--green); }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-secondary { border-color: #d4d9d1; background: rgba(255,255,255,.48); }
+    .button-secondary:hover { background: white; }
+    .hero-art {
+      position: absolute; right: max(calc((100vw - var(--width)) / 2 - 15px), 4vw); top: 50%;
+      width: clamp(205px, 27vw, 330px); aspect-ratio: 1; transform: translateY(-45%);
+      pointer-events: none;
+    }
+    .hero-art .orbit { position: absolute; inset: 0; border: 1px solid rgba(49,93,80,.16); border-radius: 50%; }
+    .hero-art .orbit::before, .hero-art .orbit::after {
+      position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); content: "";
+    }
+    .hero-art .orbit::before { top: 17%; right: 18%; }
+    .hero-art .orbit::after { bottom: 18%; left: 14%; width: 7px; height: 7px; background: #849d80; }
+    .hero-art .orbit-two { inset: 15%; border-style: dashed; border-color: rgba(49,93,80,.2); }
+    .hero-art .ribbon {
+      position: absolute; top: 50%; left: 50%; width: 33%; height: 58%;
+      border: clamp(11px, 1.6vw, 18px) solid var(--coral); border-top-color: transparent;
+      border-right-color: var(--coral); border-radius: 48% 48% 18% 18%;
+      transform: translate(-50%, -51%) rotate(34deg);
+      filter: drop-shadow(7px 12px 0 rgba(201,88,80,.10));
+    }
+    .hero-art .ribbon::before {
+      position: absolute; top: -20%; left: -12%; width: 62%; height: 49%;
+      border: inherit; border-bottom-color: transparent; border-right-color: transparent;
+      border-radius: 50% 50% 0 0; content: ""; transform: rotate(-4deg);
+    }
+    .hero-art .spark {
+      position: absolute; top: 20%; left: 16%; color: #879b7e; font: 32px var(--serif);
+    }
+    .hero-art .orbit-two { animation: orbit-turn 32s linear infinite; }
+    .hero-art .ribbon { animation: ribbon-drift 6s ease-in-out infinite; }
+    .hero .eyebrow, .hero h1, .hero-copy, .hero-actions, .hero-footnote {
+      animation: rise-in .7s both;
+    }
+    .hero h1 { animation-delay: .08s; }
+    .hero-copy { animation-delay: .16s; }
+    .hero-actions { animation-delay: .24s; }
+    .hero-footnote { animation-delay: .32s; }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbit-turn { to { transform: rotate(360deg); } }
+    @keyframes ribbon-drift {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -8px; }
+    }
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .hero-footnote {
+      display: flex; align-items: center; gap: 9px; margin-top: 40px;
+      color: var(--muted); font-size: 12px;
+    }
+    .hero-footnote svg { flex: none; width: 16px; color: var(--green); }
+    .quick-stats {
+      padding: 25px 24px; color: white; background: var(--green);
+    }
+    .stats-inner {
+      display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, var(--width));
+      margin: 0 auto;
+    }
+    .stat { padding: 8px 34px; border-left: 1px solid rgba(255,255,255,.2); }
+    .stat:first-child { padding-left: 0; border-left: 0; }
+    .stat strong { display: block; font: 600 31px/1.2 var(--display); letter-spacing: -.05em; }
+    .stat span { display: block; margin-top: 5px; color: #d9e6dd; font-size: 12px; line-height: 1.5; }
+    .stat small { display: block; margin-top: 3px; color: #b8cec1; font-size: 10px; }
+    main { overflow: hidden; }
+    .article-section { padding: 91px 24px; }
+    .article-section.alt { background: #f0f1ea; }
+    .section-inner { width: min(100%, 930px); margin: 0 auto; }
+    .section-kicker {
+      margin: 0 0 10px; color: var(--coral); font-size: 10px; font-weight: 700;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    h2 {
+      margin: 0 0 23px; font: 500 clamp(35px, 5vw, 51px)/1.12 var(--serif);
+      letter-spacing: -.045em;
+    }
+    h3 { margin: 0 0 9px; font: 700 18px/1.35 var(--display); letter-spacing: -.025em; }
+    p { margin: 0 0 17px; }
+    .lead { max-width: 760px; color: #455650; font-size: 18px; line-height: 1.85; }
+    .prose { max-width: 760px; color: #5d6c65; }
+    .callout {
+      display: flex; gap: 15px; max-width: 760px; margin-top: 27px; padding: 18px 20px;
+      border-left: 3px solid var(--green); background: var(--green-pale);
+      color: #39584b; font-size: 14px;
+    }
+    .callout strong { color: var(--ink); }
+    .article-image {
+      position: relative; min-height: 245px; margin: 31px 0 0; overflow: hidden;
+      border-radius: 7px; background: #dce5dc;
+    }
+    .article-image img {
+      display: block; width: 100%; height: 300px; object-fit: cover; object-position: center 42%;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    }
+    .article-image:hover img { transform: scale(1.025); }
+    .article-image figcaption {
+      position: absolute; right: 14px; bottom: 14px; max-width: 340px;
+      padding: 11px 14px; border-radius: 4px; color: var(--ink);
+      background: rgba(255,254,250,.92); font-size: 12px; line-height: 1.5;
+    }
+    .science-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 39px;
+      overflow: hidden; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--line);
+    }
+    .science-card {
+      min-height: 192px; padding: 25px; background: var(--white);
+      transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease;
+    }
+    .science-card:hover {
+      position: relative; z-index: 1; transform: translateY(-4px);
+      background: #fff; box-shadow: 0 10px 24px rgba(27,48,41,.08);
+    }
+    .card-icon {
+      display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 16px;
+      border-radius: 50%; color: var(--green); background: var(--green-pale);
+    }
+    .card-icon svg { width: 20px; height: 20px; }
+    .science-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .chart-card {
+      margin-top: 35px; padding: clamp(21px, 4vw, 38px);
+      border: 1px solid var(--line); border-radius: 9px; background: var(--white);
+      box-shadow: 0 12px 34px rgba(27, 48, 41, .035);
+    }
+    .chart-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 15px; }
+    .chart-heading h3 { margin-bottom: 4px; font-size: 15px; }
+    .chart-heading p { color: var(--muted); font-size: 12px; }
+    .chart-tag {
+      padding: 5px 10px; border-radius: 3px; color: var(--green);
+      background: var(--green-pale); font-size: 10px; font-weight: 700; letter-spacing: .08em;
+    }
+    .chart { width: 100%; height: auto; margin-top: 16px; overflow: visible; }
+    .chart .gridline { stroke: #e7eae3; stroke-width: 1; }
+    .chart .axis-label { fill: #748078; font: 11px var(--sans); }
+    .chart .bar { fill: #8da99a; transition: filter .2s, opacity .2s; }
+    .chart .bar.latest { fill: var(--coral); }
+    .chart .bar:hover { filter: brightness(.92); }
+    .chart .value-label { fill: var(--ink); font: 700 12px var(--sans); }
+    .chart .x-label { fill: #51615a; font: 600 12px var(--sans); }
+    .chart-note { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .chart-note a, .source-link { color: var(--green); text-underline-offset: 3px; }
+    .chart-table-wrap { margin-top: 20px; overflow-x: auto; }
+    .chart-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+    .chart-table th, .chart-table td { padding: 9px 12px; border-top: 1px solid var(--line); }
+    .chart-table th { color: var(--muted); font-weight: 600; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; margin-top: 32px; }
+    .text-block p, .text-block li { color: #5d6c65; font-size: 14px; }
+    .text-block ul { margin: 13px 0 0; padding-left: 20px; }
+    .text-block li { padding-left: 3px; margin-bottom: 7px; }
+    .myth-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .myth {
+      padding: 17px 19px; border: 1px solid var(--line); border-radius: 6px; background: var(--white);
+      color: #5c6963; font-size: 13px;
+      transition: border-color .22s ease, transform .22s ease;
+    }
+    .myth:hover { transform: translateY(-2px); border-color: #afc0b2; }
+    .myth b { display: block; margin-bottom: 4px; color: var(--coral); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+    .myth b.fact { color: var(--green); }
+    .timeline { display: grid; grid-template-columns: repeat(3,1fr); gap: 19px; margin-top: 32px; }
+    .timeline-item {
+      padding: 23px 21px; border-top: 2px solid #a4b6a5; background: rgba(255,254,250,.62);
+      transition: transform .22s ease, background-color .22s ease;
+    }
+    .timeline-item:hover { transform: translateY(-3px); background: var(--white); }
+    .timeline-item .number {
+      display: block; margin-bottom: 13px; color: var(--coral);
+      font: 500 29px var(--serif);
+    }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: 13px; }
+    .care-banner {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px;
+      margin-top: 38px; padding: 26px 28px; border-radius: 7px; color: white; background: var(--green);
+    }
+    .care-banner h3 { margin-bottom: 5px; font-size: 17px; }
+    .care-banner p { margin: 0; color: #d7e2da; font-size: 13px; }
+    .care-banner a {
+      padding: 11px 16px; border: 1px solid rgba(255,255,255,.45); border-radius: 4px;
+      color: white; text-decoration: none; white-space: nowrap; font-size: 12px; font-weight: 700;
+    }
+    .contact-section { padding: 91px 24px; background: #e9eee7; }
+    .contact-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 76px; width: min(100%, 930px); margin: 0 auto; }
+    .contact-copy h2 { font-size: clamp(36px, 5vw, 49px); }
+    .contact-copy > p:not(.section-kicker) { max-width: 370px; color: #5d6c65; font-size: 14px; }
+    .contact-note {
+      display: flex; gap: 11px; align-items: start; margin-top: 25px; color: #5e7066; font-size: 11px;
+    }
+    .contact-note svg { flex: none; width: 17px; color: var(--green); }
+    .contact-form {
+      padding: 28px; border: 1px solid rgba(49,93,80,.12); border-radius: 8px; background: var(--white);
+      box-shadow: 0 10px 28px rgba(27,48,41,.04);
+    }
+    .contact-form h3 { margin-bottom: 4px; }
+    .form-intro { margin-bottom: 22px; color: var(--muted); font-size: 12px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; margin-bottom: 6px; color: #374a43; font-size: 12px; font-weight: 700; }
+    .field label span { color: #78867f; font-weight: 400; }
+    .field input {
+      width: 100%; height: 46px; padding: 0 12px; border: 1px solid #dce1da; border-radius: 4px;
+      outline: none; color: var(--ink); background: #fff; font: 14px var(--sans);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(49,93,80,.11); }
+    .field input::placeholder { color: #aab3ac; }
+    .guardian-check {
+      display: flex; align-items: flex-start; gap: 10px; margin: 3px 0 18px;
+      color: #52625b; font-size: 11px; line-height: 1.55;
+    }
+    .guardian-check input { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--green); }
+    .guardian-check label { cursor: pointer; }
+    .guardian-check label span { color: var(--coral); }
+    .submit-button { width: 100%; border: 0; cursor: pointer; font-family: var(--sans); }
+    .form-disclaimer { margin: 12px 0 0; color: #718078; font-size: 10px; line-height: 1.6; text-align: center; }
+    .form-status { min-height: 21px; margin: 10px 0 0; color: var(--green-dark); font-size: 12px; text-align: center; }
+    .site-footer { padding: 28px 24px; background: #192c29; color: #c8d3cc; }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      width: min(100%, var(--width)); margin: 0 auto;
+    }
+    .footer-inner p { margin: 0; font-size: 11px; }
+    .footer-inner a { color: white; text-underline-offset: 3px; }
+    .footer-mark { color: white; font: 700 13px var(--display); }
+    .footer-disclaimer { max-width: 580px; margin-top: 11px !important; color: #97aaa0; }
+    :focus-visible { outline: 3px solid #de8b78; outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .site-header { height: 66px; }
+      .nav-wrap { width: calc(100% - 36px); }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 65px; right: 0; left: 0; display: none; align-items: stretch;
+        gap: 0; padding: 7px 22px 15px; border-bottom: 1px solid var(--line);
+        background: var(--paper); box-shadow: 0 10px 14px rgba(25,44,41,.05);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 11px 5px; }
+      .nav-links .nav-cta { margin-top: 7px; text-align: center; }
+      .hero { padding: 70px 23px 54px; }
+      .hero h1 { max-width: 540px; font-size: clamp(47px, 10vw, 68px); }
+      .hero-copy { max-width: 490px; font-size: 15px; }
+      .hero-art { right: -70px; top: 69%; width: 205px; opacity: .14; }
+      .hero-inner { position: relative; z-index: 1; }
+      .hero-footnote { max-width: 430px; font-size: 11px; }
+      .article-image img { height: 250px; }
+      .stats-inner { grid-template-columns: repeat(3, 1fr); }
+      .stat { padding: 7px 14px; }
+      .stat strong { font-size: 25px; }
+      .stat span { font-size: 10px; }
+      .article-section, .contact-section { padding: 67px 23px; }
+      .two-col { gap: 30px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 29px; }
+      .contact-copy > p:not(.section-kicker) { max-width: 520px; }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 15px; }
+      .hero { padding-top: 55px; }
+      .hero h1 { font-size: 48px; }
+      .hero-actions { gap: 9px; }
+      .button { min-height: 45px; padding: 11px 14px; font-size: 12px; }
+      .hero-footnote { margin-top: 28px; align-items: start; }
+      .hero-art { top: 73%; right: -90px; }
+      .quick-stats { padding: 20px 16px; }
+      .stat { padding: 5px 10px; }
+      .stat strong { font-size: 21px; }
+      .stat small { font-size: 9px; }
+      .article-section, .contact-section { padding: 57px 19px; }
+      .lead { font-size: 16px; }
+      .science-grid { grid-template-columns: 1fr; }
+      .science-card { min-height: 0; padding: 20px; }
+      .science-card p { font-size: 13px; }
+      .two-col, .myth-row { grid-template-columns: 1fr; gap: 20px; }
+      .timeline { grid-template-columns: 1fr; gap: 10px; }
+      .timeline-item { padding: 17px; }
+      .timeline-item .number { margin-bottom: 5px; font-size: 25px; }
+      .care-banner { grid-template-columns: 1fr; gap: 16px; padding: 22px; }
+      .care-banner a { justify-self: start; }
+      .chart-card { padding: 17px 13px; }
+      .article-image { min-height: 205px; }
+      .article-image img { height: 205px; }
+      .chart .axis-label { font-size: 10px; }
+      .chart .value-label, .chart .x-label { font-size: 11px; }
+      .contact-form { padding: 22px 18px; }
+      .footer-inner { flex-direction: column; align-items: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important; animation: none !important; transition: none !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "HIV & AIDS: A Friendly Guide for Kids and Families",
+      "description": "A friendly, easy-to-understand guide to HIV and AIDS, how it spreads, and how people can stay healthy.",
+      "inLanguage": "en",
+      "about": [
+        {"@type": "MedicalCondition", "name": "HIV infection"},
+        {"@type": "MedicalCondition", "name": "Acquired immunodeficiency syndrome"}
+      ],
+      "citation": "World Health Organization, HIV and AIDS; WHO HIV data and statistics"
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to article</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="HIV and AIDS guide home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 19 6v5.6c0 4.1-2.8 7.3-7 9-4.2-1.7-7-4.9-7-9V6l7-2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.8 12.2 2.1 2.1 4.5-4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>HIV, clearly.</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#introduction">Introduction</a>
+        <a href="#science">How it works</a>
+        <a href="#transmission">How it spreads</a>
+        <a href="#prevention">Staying healthy</a>
+        <a class="nav-cta" href="#contact">Ask a question</a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="top" class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">A friendly guide for kids &amp; families</span>
+      <h1>Good questions.<br><em>Clear answers.</em></h1>
+      <p class="hero-copy">Learn what HIV and AIDS are, how HIV does—and doesn’t—spread, and how medicine helps people stay healthy. Everyone deserves kindness, good information, and care.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#introduction">Explore the guide <span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="#global-picture">See global data</a>
+      </div>
+      <p class="hero-footnote">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.6c0 4.1-2.8 7.3-7 9-4.2-1.7-7-4.9-7-9V6l7-2.5Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.8 12.2 2.1 2.1 4.5-4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Easy-to-understand information · Trusted sources linked
+      </p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit"></div><div class="orbit orbit-two"></div>
+      <div class="ribbon"></div><span class="spark">✳</span>
+    </div>
+  </div>
+
+  <section class="quick-stats" aria-label="Global HIV estimates from WHO for 2025">
+    <div class="stats-inner">
+      <div class="stat">
+        <strong>41.0m</strong>
+        <span>people living with HIV worldwide</span>
+        <small>WHO estimate, end of 2025</small>
+      </div>
+      <div class="stat">
+        <strong>1.2m</strong>
+        <span>people acquired HIV during the year</span>
+        <small>WHO estimate, 2025</small>
+      </div>
+      <div class="stat">
+        <strong>570k</strong>
+        <span>people died from HIV-related causes</span>
+        <small>WHO estimate, 2025</small>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="article-section" id="introduction">
+      <div class="section-inner">
+        <p class="section-kicker">01 — Introduction</p>
+        <h2>What are HIV and AIDS?</h2>
+        <p class="lead">HIV is a tiny germ called a virus. It affects the body’s defense system, which helps fight germs and illness. AIDS is the name for the most advanced stage of HIV—not a different virus, and not something everyone with HIV will get.</p>
+        <div class="prose">
+          <p>Without medicine, HIV can slowly make it harder for the body to fight some germs and illnesses. Medicine called antiretroviral treatment (ART) can keep HIV under control. People with HIV who get care can live long, healthy lives. Many never develop AIDS.</p>
+          <p>Doctors and scientists have learned a lot about HIV. Tests can find it, and medicine can protect people’s health. People living with HIV deserve friendship and respect—HIV does not spread through everyday activities like playing, hugging, or sharing a meal.</p>
+        </div>
+        <div class="callout">
+          <span aria-hidden="true">✳</span>
+          <span><strong>HIV and AIDS are not the same.</strong> HIV is the virus. AIDS can happen if HIV is not treated for a long time. Medicine helps people with HIV stay healthy and can stop them from getting AIDS.</span>
+        </div>
+        <figure class="article-image">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="Healthcare professional speaking with a patient in a clinical setting" loading="lazy" decoding="async">
+          <figcaption>Good care starts with clear information and a conversation without judgment.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="article-section alt" id="global-picture">
+      <div class="section-inner">
+        <p class="section-kicker">02 — The global picture</p>
+        <h2>HIV-related deaths over time</h2>
+        <p class="prose">Fewer people are dying from HIV-related illnesses than in the past, thanks to better medicine and care. These numbers are estimates, and there is still work to do so everyone can get the help they need.</p>
+        <div class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <h3>About how many people died from HIV-related illnesses?</h3>
+              <p>Worldwide · selected years · m = million · k = thousand</p>
+            </div>
+            <span class="chart-tag">WHO ESTIMATES</span>
+          </div>
+          <svg class="chart" viewBox="0 0 700 315" role="img" aria-labelledby="chart-title chart-description">
+            <title id="chart-title">Estimated annual global deaths from HIV-related causes, selected years</title>
+            <desc id="chart-description">A bar chart showing about 2.1 million deaths in 2004, 1.3 million in 2010, and 570,000 in 2025. These are estimates, so the real totals may be higher or lower.</desc>
+            <line class="gridline" x1="80" y1="40" x2="672" y2="40"/>
+            <line class="gridline" x1="80" y1="84.8" x2="672" y2="84.8"/>
+            <line class="gridline" x1="80" y1="129.6" x2="672" y2="129.6"/>
+            <line class="gridline" x1="80" y1="174.4" x2="672" y2="174.4"/>
+            <line class="gridline" x1="80" y1="219.2" x2="672" y2="219.2"/>
+            <line class="gridline" x1="80" y1="264" x2="672" y2="264"/>
+            <text class="axis-label" x="67" y="44" text-anchor="end">2.5m</text>
+            <text class="axis-label" x="67" y="88.8" text-anchor="end">2.0m</text>
+            <text class="axis-label" x="67" y="133.6" text-anchor="end">1.5m</text>
+            <text class="axis-label" x="67" y="178.4" text-anchor="end">1.0m</text>
+            <text class="axis-label" x="67" y="223.2" text-anchor="end">0.5m</text>
+            <text class="axis-label" x="67" y="268" text-anchor="end">0</text>
+            <rect class="bar" x="153" y="76" width="92" height="188" rx="4"/>
+            <rect class="bar" x="338" y="147.5" width="92" height="116.5" rx="4"/>
+            <rect class="bar latest" x="523" y="212.9" width="92" height="51.1" rx="4"/>
+            <text class="value-label" x="199" y="65" text-anchor="middle">≈ 2.1m</text>
+            <text class="value-label" x="384" y="136.5" text-anchor="middle">1.3m</text>
+            <text class="value-label" x="569" y="201.9" text-anchor="middle">570k</text>
+            <text class="x-label" x="199" y="287" text-anchor="middle">2004 · peak</text>
+            <text class="x-label" x="384" y="287" text-anchor="middle">2010</text>
+            <text class="x-label" x="569" y="287" text-anchor="middle">2025</text>
+            <text class="axis-label" x="376" y="311" text-anchor="middle">Year</text>
+          </svg>
+          <p class="chart-note">These are estimates, not exact counts. The 2004 number is approximate. WHO estimates 1.3 million deaths in 2010 and 570,000 in 2025 (likely range: 430,000–780,000)—about 57% fewer than in 2010. The bars show selected years, not every year. Source: <a href="https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/strategic-information/hiv-data-and-statistics" target="_blank" rel="noopener noreferrer">WHO HIV data and statistics</a> (based on UNAIDS 2026 estimates).</p>
+          <div class="chart-table-wrap">
+            <table class="chart-table">
+              <caption class="section-kicker" style="text-align:left;padding:8px 12px">Approximate chart data</caption>
+              <thead><tr><th scope="col">Year</th><th scope="col">Estimated deaths</th><th scope="col">Context</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">2004</th><td>≈ 2.1 million</td><td>Approximate epidemic peak</td></tr>
+                <tr><th scope="row">2010</th><td>1.3 million</td><td>WHO estimate</td></tr>
+                <tr><th scope="row">2025</th><td>570,000</td><td>WHO estimate (likely range: 430,000–780,000)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section" id="science">
+      <div class="section-inner">
+        <p class="section-kicker">03 — How it works</p>
+        <h2>How does HIV affect the body?</h2>
+        <p class="prose">HIV stands for human immunodeficiency virus. It can get inside certain important defense cells, called CD4 cells. These cells help the body fight germs.</p>
+        <div class="science-grid">
+          <article class="science-card">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="14" cy="15" r="1.7" fill="currentColor"/><path d="M12 3.8V1.9m0 20.2v-1.9M3.8 12H1.9m20.2 0h-1.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+            <h3>Gets into defense cells</h3>
+            <p>HIV can enter CD4 cells and make copies of itself. Without medicine, it can lower the number of these helpful cells.</p>
+          </article>
+          <article class="science-card">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18.5 9.2 13l3.4 2.5L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.7 7H20v4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4v16h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+            <h3>Makes it harder to fight germs</h3>
+            <p>When the body has fewer healthy defense cells, it may have a harder time fighting some germs and illnesses.</p>
+          </article>
+          <article class="science-card">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 8.5h14v10H5zM8 5.5h8M9 8.5V5.8m6 2.7V5.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m9.2 13.2 1.8 1.8 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Medicine keeps HIV under control</h3>
+            <p>ART is medicine that stops HIV from making lots of copies. Taking it as prescribed helps people stay healthy.</p>
+          </article>
+          <article class="science-card">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2 19 6v5.5c0 4.1-2.8 7.4-7 9.3-4.2-1.9-7-5.2-7-9.3V6l7-2.8Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5v5m0 3.2h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <h3>Treatment can prevent AIDS</h3>
+            <p>AIDS is the most advanced stage of HIV. Getting the right medicine and care can stop HIV from reaching this stage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section alt" id="transmission">
+      <div class="section-inner">
+        <p class="section-kicker">04 — How it spreads</p>
+        <h2>How can HIV spread?</h2>
+        <p class="prose">HIV can spread when certain body fluids—such as blood, semen, vaginal fluids, or breast milk—from a person with HIV get into another person’s body. It does not spread through the everyday things people do together.</p>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>HIV can spread</h3>
+            <ul>
+              <li>By sharing needles or syringes that have been used by someone else.</li>
+              <li>From a parent to a baby during pregnancy, birth, or breastfeeding if the parent does not get treatment.</li>
+              <li>Through unsafe blood or medical equipment that has not been cleaned properly. Health services take steps to prevent this.</li>
+            </ul>
+          </div>
+          <div class="text-block">
+            <h3>HIV does not spread by</h3>
+            <ul>
+              <li>Hugging, shaking hands, or being in the same room.</li>
+              <li>Sharing food, dishes, toilets, or drinking water.</li>
+              <li>Saliva, sweat, or tears in everyday contact.</li>
+              <li>Mosquitoes or other insect bites.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section" id="causes">
+      <div class="section-inner">
+        <p class="section-kicker">05 — Kindness &amp; facts</p>
+        <h2>HIV is not spread by being friends</h2>
+        <p class="prose">HIV is caused by a virus—not by who someone is or what kind of person they are. People with HIV deserve the same friendship, kindness, and respect as everyone else.</p>
+        <div class="myth-row">
+          <div class="myth"><b>Myth</b>“You can know someone has HIV just by looking.”</div>
+          <div class="myth"><b class="fact">Fact</b>You cannot tell by looking. A test from a health worker is the only way to know.</div>
+          <div class="myth"><b>Myth</b>“I can catch HIV from a classmate or friend.”</div>
+          <div class="myth"><b class="fact">Fact</b>You can safely play, hug, sit, and share food with a person who has HIV.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section alt" id="symptoms">
+      <div class="section-inner">
+        <p class="section-kicker">06 — Signs &amp; testing</p>
+        <h2>How do people find out if they have HIV?</h2>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>HIV can be hard to notice</h3>
+            <p>Some people feel unwell, like they have the flu, soon after getting HIV. Others feel fine for a long time. Feeling sick does not always mean someone has HIV.</p>
+            <p>A test—not a person’s looks or symptoms—is the way to know.</p>
+          </div>
+          <div class="text-block">
+            <h3>Ask a trusted grown-up</h3>
+            <p>If you are worried about HIV, talk with a parent, caregiver, school nurse, or doctor. Health workers can explain testing and help keep information private in the ways allowed where you live.</p>
+            <p>If you think HIV may have gotten into your body, tell a trusted grown-up and get medical help right away. A medicine called PEP may help, but a doctor must start it within 72 hours (3 days).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section" id="prevention">
+      <div class="section-inner">
+        <p class="section-kicker">07 — Staying healthy</p>
+        <h2>People can prevent and treat HIV</h2>
+        <p class="prose">There are medicines and health services that help prevent HIV and help people with HIV stay well. A doctor or nurse can explain what is right for each person.</p>
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="number">01</span>
+            <h3>Learn how to stay safe</h3>
+            <p>Adults and older teens can take medicines called PrEP to help prevent HIV. Never share needles. A health worker can give advice that fits a person’s age and needs.</p>
+          </article>
+          <article class="timeline-item">
+            <span class="number">02</span>
+            <h3>Talk and get help</h3>
+            <p>A trusted adult, doctor, or nurse can answer questions and help someone get a test or the right care—without blame.</p>
+          </article>
+          <article class="timeline-item">
+            <span class="number">03</span>
+            <h3>Take medicine and stay well</h3>
+            <p>People with HIV can take ART every day as their doctor explains. It keeps the virus under control and helps them stay healthy.</p>
+          </article>
+        </div>
+        <div class="care-banner">
+          <div>
+            <h3>People with HIV can live healthy lives.</h3>
+            <p>This guide shares general information. A doctor or nurse can answer personal health questions.</p>
+          </div>
+          <a href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener noreferrer">Read WHO guidance ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-inner">
+        <div class="contact-copy">
+          <p class="section-kicker">Stay connected</p>
+          <h2>Have a question?</h2>
+          <p>A parent, guardian, or trusted grown-up can use this form to send us a general question. You can review the WhatsApp message before choosing to send it.</p>
+          <p class="contact-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.6c0 4.1-2.8 7.3-7 9-4.2-1.7-7-4.9-7-9V6l7-2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.8 12.2 2.1 2.1 4.5-4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            If you are under 18, ask a trusted grown-up to help. Enter the adult’s contact details only. Do not include private health information. Nothing is sent until the adult taps Send in WhatsApp.
+          </p>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <h3>Your contact details</h3>
+          <p class="form-intro">A parent, guardian, or trusted grown-up should help you fill this in. Fields marked * are required.</p>
+          <div class="field">
+            <label for="name">Your name <span>*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="email">Your email address <span>*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+          </div>
+          <div class="field">
+            <label for="phone">Your phone number <span>(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+92 300 000 0000" maxlength="30">
+          </div>
+          <div class="guardian-check">
+            <input id="adult-help" name="adult-help" type="checkbox" required>
+            <label for="adult-help">I am 18 or older, or a parent, guardian, or trusted grown-up is helping me. <span>*</span></label>
+          </div>
+          <button class="button button-primary submit-button" type="submit">
+            Continue to WhatsApp <span aria-hidden="true">↗</span>
+          </button>
+          <p class="form-disclaimer">The details are not saved on this website. WhatsApp opens so you can review and send the message. Please do not include health details.</p>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-mark">HIV, clearly.</p>
+        <p class="footer-disclaimer">For learning only—not a way to diagnose or treat an illness. If you are worried about your health, tell a trusted adult and talk with a doctor or nurse.</p>
+      </div>
+      <p>Data: <a href="https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/strategic-information/hiv-data-and-statistics" target="_blank" rel="noopener noreferrer">World Health Organization ↗</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var menuButton = document.querySelector(".menu-toggle");
+      var navLinks = document.querySelector(".nav-links");
+      document.documentElement.classList.add("js");
+      var revealItems = document.querySelectorAll(
+        ".article-section .section-inner, .contact-inner, .stats-inner, .science-card, .timeline-item, .chart-card, .contact-form, .myth"
+      );
+      revealItems.forEach(function (item, index) {
+        item.classList.add("reveal");
+        if (item.matches(".science-card, .timeline-item, .myth")) {
+          item.style.setProperty("--reveal-delay", (index % 3) * 70 + "ms");
+        }
+      });
+      if ("IntersectionObserver" in window) {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+      }
+      menuButton.addEventListener("click", function () {
+        var isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isExpanded));
+        navLinks.classList.toggle("is-open", !isExpanded);
+      });
+      navLinks.addEventListener("click", function (event) {
+        if (event.target.closest("a")) {
+          menuButton.setAttribute("aria-expanded", "false");
+          navLinks.classList.remove("is-open");
+        }
+      });
+
+      var form = document.getElementById("contact-form");
+      var status = document.getElementById("form-status");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        var name = form.elements.name.value.trim();
+        var email = form.elements.email.value.trim();
+        var phone = form.elements.phone.value.trim();
+        var message = [
+          "Hello, I have a question or feedback about the HIV & AIDS guide.",
+          "",
+          "Name: " + name,
+          "Email: " + email,
+          "Phone: " + (phone || "Not provided")
+        ].join("\n");
+        var whatsappUrl = "https://wa.me/923727100374?text=" + encodeURIComponent(message);
+        var newWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        if (newWindow) {
+          status.textContent = "WhatsApp opened. Review your message there and tap Send to share it.";
+        } else {
+          status.textContent = "Your browser blocked the new tab. Open WhatsApp and message +92 372 7100374.";
+          status.setAttribute("role", "alert");
+        }
+      });
+
+      if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function (error) {
+            console.error("Service worker registration failed:", error);
+          });
+        });
+      }
+    }());
+  </script>
+</body>
+</html>
